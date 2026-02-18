@@ -1,0 +1,288 @@
+{
+  "info": {
+    "name": "Email AI Backend API",
+    "description": "智能邮件管理系统 API 测试集合",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "accountId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "emailId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "邮箱账号管理",
+      "item": [
+        {
+          "name": "添加邮箱账号",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"your-email@qq.com\",\n  \"authCode\": \"your-auth-code\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "accounts"]
+            }
+          }
+        },
+        {
+          "name": "获取所有账号",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "accounts"]
+            }
+          }
+        },
+        {
+          "name": "获取单个账号",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{accountId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "accounts", "{{accountId}}"]
+            }
+          }
+        },
+        {
+          "name": "删除账号",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{accountId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "accounts", "{{accountId}}"]
+            }
+          }
+        },
+        {
+          "name": "手动同步邮件",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{accountId}}/sync",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "accounts", "{{accountId}}", "sync"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "邮件管理",
+      "item": [
+        {
+          "name": "获取邮件列表",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/emails?accountId={{accountId}}&page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "emails"],
+              "query": [
+                {
+                  "key": "accountId",
+                  "value": "{{accountId}}"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "获取邮件详情",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/emails/{{emailId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "emails", "{{emailId}}"]
+            }
+          }
+        },
+        {
+          "name": "标记为已读",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/emails/{{emailId}}/read",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "emails", "{{emailId}}", "read"]
+            }
+          }
+        },
+        {
+          "name": "删除邮件",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/emails/{{emailId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "emails", "{{emailId}}"]
+            }
+          }
+        },
+        {
+          "name": "获取未读数量",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/emails/unread-count?accountId={{accountId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "emails", "unread-count"],
+              "query": [
+                {
+                  "key": "accountId",
+                  "value": "{{accountId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "按分类获取邮件",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/emails/by-category?accountId={{accountId}}&category=工作",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "emails", "by-category"],
+              "query": [
+                {
+                  "key": "accountId",
+                  "value": "{{accountId}}"
+                },
+                {
+                  "key": "category",
+                  "value": "工作"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "按优先级获取邮件",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/emails/by-priority?accountId={{accountId}}&minPriority=4",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "emails", "by-priority"],
+              "query": [
+                {
+                  "key": "accountId",
+                  "value": "{{accountId}}"
+                },
+                {
+                  "key": "minPriority",
+                  "value": "4"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI 功能",
+      "item": [
+        {
+          "name": "分析单封邮件",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/analyze/{{emailId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ai", "analyze", "{{emailId}}"]
+            }
+          }
+        },
+        {
+          "name": "重新分析邮件",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/reanalyze/{{emailId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ai", "reanalyze", "{{emailId}}"]
+            }
+          }
+        },
+        {
+          "name": "批量分析未处理邮件",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/batch-analyze?accountId={{accountId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ai", "batch-analyze"],
+              "query": [
+                {
+                  "key": "accountId",
+                  "value": "{{accountId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "获取AI统计信息",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/stats/{{accountId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ai", "stats", "{{accountId}}"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
